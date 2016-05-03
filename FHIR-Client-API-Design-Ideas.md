@@ -35,4 +35,5 @@ FHIR::Base.client = client
 
 patient = FHIR::Patient.find(fhir_patient_id)
 observations = patient.observations(date: ">#{1.week.ago.to_date}")
+conditions = patient.conditions
 ```
