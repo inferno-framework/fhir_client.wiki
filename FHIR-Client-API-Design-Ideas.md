@@ -47,3 +47,33 @@ patient = FHIR::Patient.read(fhir_patient_id)
 observations = FHIR::Observation.search(patient: { reference: patient }, date: { gt: 1.week.ago })
 conditions = FHIR::Condition.search(patient: { reference: patient })
 ```
+
+To make this work in a very basic way, we could do:
+
+```ruby
+module FHIR::Utilities
+  module ClassMethods
+    attr_accessor :client
+    
+    def error_for(bad_response)
+      # figure out what errors to raise based on the response
+    end
+
+    def read(id)
+      reply = client.read(self, id)
+      reply.resource || raise error_for(reply.response)
+    end
+    
+    def search(params)
+      reply = client.search(self, search: { parameters: params })
+      raise error_for(reply.response) unless reply.resource
+      reply.resource.entry.map(&:resource)
+    end
+  end
+
+  def self.included(base)
+    super
+    base.extend(ClassMethods)
+  end
+end
+```
