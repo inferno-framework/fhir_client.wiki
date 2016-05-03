@@ -31,7 +31,6 @@ Where the `FHIR::Patient` instance could remember the client it was fetched from
 Or -- we could take the ActiveRecord analogy further, and do something like this:
 
 ```ruby
-client = FHIR::Client.new(ENV['FHIR_SERVER_URL'])
 FHIR::Base.client = client
 
 patient = FHIR::Patient.find(fhir_patient_id)
