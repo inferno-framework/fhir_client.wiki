@@ -19,7 +19,7 @@ observation_response = client.search(FHIR::Observation, search: {
 observations = observation_response.resource.entry.map(&:resource)
 ```
 
-However, it would be nice to be able to do something like this:
+However, following the pattern of libraries like ActiveRecord, it would be nice to be able to do something like this:
 
 ```ruby
 patient = client.find(FHIR::Patient, fhir_patient_id)
@@ -27,3 +27,13 @@ observations = patient.observations(date: ">#{1.week.ago.to_date}")
 ```
 
 Where the `FHIR::Patient` instance could remember the client it was fetched from, and could also be aware of associations and use that client to fetch _them_.
+
+Or -- we could take the ActiveRecord analogy further, and do something like this:
+
+```ruby
+client = FHIR::Client.new(ENV['FHIR_SERVER_URL'])
+FHIR::Base.client = client
+
+patient = FHIR::Patient.find(fhir_patient_id)
+observations = patient.observations(date: ">#{1.week.ago.to_date}")
+```
