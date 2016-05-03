@@ -43,7 +43,7 @@ Alternatively, maybe auto-defining instance methods on `FHIR::Patient` would be 
 ```ruby
 FHIR::Base.client = client
 
-patient = FHIR::Patient.find(fhir_patient_id)
-observations = FHIR::Observation.where(patient: { reference: patient }, date: { gt: 1.week.ago })
-conditions = FHIR::Condition.where(patient: { reference: patient })
+patient = FHIR::Patient.read(fhir_patient_id)
+observations = FHIR::Observation.search(patient: { reference: patient }, date: { gt: 1.week.ago })
+conditions = FHIR::Condition.search(patient: { reference: patient })
 ```
