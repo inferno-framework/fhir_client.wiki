@@ -37,3 +37,13 @@ patient = FHIR::Patient.find(fhir_patient_id)
 observations = patient.observations(date: ">#{1.week.ago.to_date}")
 conditions = patient.conditions
 ```
+
+Alternatively, maybe auto-defining instance methods on `FHIR::Patient` would be tricky, and it would make more sense to do something like:
+
+```ruby
+FHIR::Base.client = client
+
+patient = FHIR::Patient.find(fhir_patient_id)
+observations = FHIR::Observation.where(patient: { reference: patient }, date: { gt: 1.week.ago })
+conditions = FHIR::Condition.where(patient: { reference: patient })
+```
