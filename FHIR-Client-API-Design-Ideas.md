@@ -74,3 +74,13 @@ module FHIR::Utilities
   end
 end
 ```
+
+> ###Comments from Rob
+
+> We like your idea of using ActiveRecord-style interface.  In order for it to be useful to our Crucible test system, we would need access to the actual response as well.  In your examples, would it make sense to expose it as an attribute, like ```patient.response```, ```observations.response```, etc?  Or maybe we should store it in the client, like in ```client.last_response```?  What do you think make sense? 
+
+> For searches, we may need to keep the return type as Bundle (instead of an array), because it is possible for bundles to be paginated.  Would it be possible to have Bundle be enumerable, but have the next pages be fetched in a lazy fashion? See https://www.hl7.org/fhir/http.html#paging
+
+> Doing something like ```observations = patient.observations(..)``` might be a bit difficult for us right now, because I’m not sure if we have easy access to that relationship (that observations support a search named “patient” that searches over the Patient resource) when we are generating resources.  We’d have to look into that.   I think we can start by doing ```observation = FHIR::Observation.search(…)```, since we’d want to support that method of searching anyhow, and then look into figuring out how to automatically add supported search methods directly to the instances later.
+
+> I like not having to pass client in with each call as well, as it gets pretty redundant… though ```FHIR::Base.client = client``` isn’t particularly intuitive.  I’m not sure if we have a much better solution though, maybe have it be a ‘configure’ method that accepts a client (among potentially other things)?
