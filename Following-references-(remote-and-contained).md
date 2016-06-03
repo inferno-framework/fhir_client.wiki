@@ -6,7 +6,7 @@ In the application we're building with `fhir_client`, we have to follow a lot of
 module FHIR
   class Reference
     def read
-      type, id = reference.to_s.split("/")
+      type, id = reference.split("/")
       klass = "FHIR::#{type}".constantize
       klass.read(client, id)
     end
@@ -67,8 +67,7 @@ module FHIR
       if contained?
         nearest_domain_resource.contained.detect { |model| model.id == reference[1:] }
       else
-        type, id = reference.to_s.split("/")
-        return unless type && id
+        type, id = reference.split("/")
         klass = "FHIR::#{type}".constantize
         klass.read(id, client)
       end
