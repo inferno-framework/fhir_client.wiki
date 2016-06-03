@@ -15,12 +15,15 @@ end
 ```
 
 This required having access to `client`, which we were able to gain (slightly hackily) by:
+
 1. Setting `@client` on the top-level `FHIR::Model` that it fetched
 2. Recursively setting `@client` on all of that model's child resources by iterating through its instance variables
 
 The code we wrote to do this was:
+
 1. Updating `FHIR::Client#parse_reply`, which instantiates `FHIR::Model` resources from raw JSON/XML, to set `res.client = self` before returning the `res`ource.
 2. Doing this:
+
 ```ruby
 module FHIR
   class Model
