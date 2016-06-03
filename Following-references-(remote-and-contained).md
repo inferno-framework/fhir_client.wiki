@@ -79,6 +79,6 @@ module FHIR
 end
 ```
 
-However, before we can implement `nearest_domain_resource`, we need to be able to traverse up and down a tree of models, and we also need to be able, ideally, to check if a resource is a domain resource (or even `is_a?(DomainResource)`, assuming we implement that type of inheritance). And it feels like the proper place for some of these changes might actually be `fhir_models`.
+However, before we can implement `nearest_domain_resource`, we need to be able to traverse up and down a tree of models, and we also need to be able, ideally, to check if a resource is a domain resource (or even `is_a?(FHIR::DomainResource)`, assuming we implement that type of inheritance). And it feels like the proper place for some of these changes might actually be `fhir_models`.
 
 Any thoughts?
