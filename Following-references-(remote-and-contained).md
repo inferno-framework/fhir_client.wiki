@@ -82,3 +82,14 @@ end
 However, before we can implement `nearest_domain_resource`, we need to be able to traverse up and down a tree of models, and we also need to be able, ideally, to check if a resource is a domain resource (or even `is_a?(FHIR::DomainResource)`, assuming we implement that type of inheritance). And it feels like the proper place for some of these changes might actually be `fhir_models`.
 
 Any thoughts?
+
+===
+
+Another option would be to call a method on the domain resource itself:
+
+```ruby
+medication = medicationOrder.resolve(medicationOrder.medicationReference)
+practitioner = patient.resolve(patient.careProvider.first) 
+```
+
+Maybe `resolve` is a better name for the method regardless of where it's defined.
