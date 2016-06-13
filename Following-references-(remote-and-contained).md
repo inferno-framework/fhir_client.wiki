@@ -93,3 +93,49 @@ practitioner = patient.resolve(patient.careProvider.first)
 ```
 
 Maybe `resolve` is a better name for the method regardless of where it's defined.
+
+I also tried a hybrid approach allowing either the above syntax or a hacky string-based one:
+
+```ruby
+module FHIR
+  class Model
+    def resolve(reference)
+      if reference.is_a?(String)
+        reference = reference.split('.').inject(self) { |obj, m| obj.send(m) }
+      end
+
+      if reference.contained?
+        contained.detect { |resource| resource.id == reference.id }
+      else
+        reference.klass.read(reference.id)
+      end
+    end
+  end
+end
+```
+
+Which led to code like:
+
+```ruby
+namespace :fhir do
+  desc "Load some FHIR data"
+  task load: :environment do
+    FHIR::Model.client = FHIR::Client.new(ENV['FHIR_SERVER_URL'])
+
+    patient = FHIR::Patient.read(ENV['FHIR_PATIENT_ID'])
+    observations = FHIR::Observation.search(patient: patient.id)
+    conditions = FHIR::Condition.search(patient: patient.id)
+
+    # string syntax, no repetition of `patient`
+    practitioner = patient.resolve('careProvider.first')
+
+    # full-reference syntax
+    care_plan = FHIR::CarePlan.search(subject: patient.id).first
+    contained_activities, external_activities = care_plan.activities.partition { |a| a.reference.contained? }
+    contained_resource = care_plan.resolve(contained_activities.first.reference)
+    external_resource = care_plan.resolve(external_activities.first.reference)
+
+    binding.pry
+  end
+end
+```
