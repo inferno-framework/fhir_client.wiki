@@ -33,15 +33,15 @@ coding = FHIR::Coding.new
 coding.system = 'http://loinc.org'
 coding.code='8302-2'
 observation.code = FHIR::CodeableConcept.new
-observation.code.coding = [ @coding ]
+observation.code.coding = [ coding ]
 quantity = FHIR::Quantity.new
 quantity.value = 170
 quantity.unit = 'cm'
 quantity.system = 'http://unitsofmeasure.org'
-observation.valueQuantity = @quantity
+observation.valueQuantity = quantity
 reference = FHIR::Reference.new
-reference.reference = "Patient/#{@patient.id}"
-observation.subject = @reference
+reference.reference = "Patient/#{patient.id}"
+observation.subject = reference
 
 # Submit them both as a transaction
 client.begin_transaction
