@@ -1,11 +1,11 @@
 * [[Home]]
 * [[Getting Started]]
 * [[Configuration]]
-  * [Models](../Configuration#model-usage)
-  * [FHIR Version](../Configuration#configuring-fhir-version)
-  * [Formats](../Configuration#configuring-fhir-format)
-  * [Proxy](../Configuration#configuring-a-network-proxy)
-  * [Security](../Configuration#configuring-security)
+  * [Models](../wiki/Configuration#model-usage)
+  * [FHIR Version](../wiki/Configuration#configuring-fhir-version)
+  * [Formats](../wiki/Configuration#configuring-fhir-format)
+  * [Proxy](../wiki/Configuration#configuring-a-network-proxy)
+  * [Security](../wiki/Configuration#configuring-security)
 * Searching
 * [[CRUD]]
 * Validation
