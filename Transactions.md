@@ -1,8 +1,10 @@
 Batches and Transactions in FHIR allow a client to submit multiple requests (e.g. creates, searches, operations) bundled together in a single HTTP request.
 
-In a batch, each request is handled indepedently. In a transaction, all requests must succeed.
+In a batch, each request is handled independently. In a transaction, all requests must succeed.
 
 ## Batches
+
+In a batch, each request is handled independently. A batch can succeed even if one or more requests in the batch fail.
 
 Batches contain a series of `client.add_batch_request` calls bounded by `client.begin_batch` and `client.end_batch`.
 
@@ -10,10 +12,12 @@ Batches contain a series of `client.add_batch_request` calls bounded by `client.
 client.begin_batch
 client.add_transaction_request('POST', nil, patient)
 client.add_transaction_request('POST', nil, observation)
-reply = @client.end_batch
+reply = client.end_batch
 ```
 
 ## Transactions
+
+In a transaction, all requests must succeed.
 
 Transactions contain a series of `client.add_transaction_request` calls bounded by `client.begin_transaction` and `client.end_transaction`.
 
