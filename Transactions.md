@@ -13,7 +13,7 @@ client.add_transaction_request('POST', nil, observation)
 reply = @client.end_batch
 ```
 
-### Transactions
+## Transactions
 
 Transactions contain a series of `client.add_transaction_request` calls bounded by `client.begin_transaction` and `client.end_transaction`.
 
