@@ -9,6 +9,7 @@
 * [[Searching]]
   * History
 * [[CRUD]]
+* [[Transactions]]
 * [[Validation]]
 * [[Operations]]
   * `$everything`
