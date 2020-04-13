@@ -66,3 +66,9 @@ $ bundle exec rake fhir:console
  => "4.0.4" 
 2.5.1 :002 > 
 ```
+
+Make sure you run the unit tests, and add or modify any unit tests to reflect any changes you make prior to submitting any pull requests:
+
+```
+$ bundle exec rake test
+```
