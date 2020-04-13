@@ -37,7 +37,7 @@ $ bundle exec ruby script.rb
 
 If you see a version number printed out (e.g. in the above example `4.0.4`), then the library is installed and ready to go.
 
-Next, you might start your project by configuring `fhir_client` or just diving right into some [[CRUD]] operations.
+Next, you might start your project by [configuring](../wiki/Configuration) `fhir_client` or just diving right into some [[CRUD]] operations.
 
 
 ***
