@@ -7,6 +7,7 @@
   * [Proxy](../wiki/Configuration#configuring-a-network-proxy)
   * [Security](../wiki/Configuration#configuring-security)
 * [[Searching]]
+  * History
 * [[CRUD]]
 * [[Validation]]
 * [[Operations]]
