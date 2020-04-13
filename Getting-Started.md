@@ -61,5 +61,8 @@ Now, from the command line you can launch a ruby interpreter or begin editing th
 
 #### Interpreter
 ```
-$ bundle exec ruby fhir:console
+$ bundle exec rake fhir:console
+2.5.1 :001 > FHIR::Client::VERSION
+ => "4.0.4" 
+2.5.1 :002 > 
 ```
