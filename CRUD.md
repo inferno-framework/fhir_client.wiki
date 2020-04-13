@@ -1,4 +1,6 @@
+```
 CRUD == Create, Read, Update, Delete
+```
 
 The `fhir_client` library supports two modes of operation, using the models, or using the client directly.
 
