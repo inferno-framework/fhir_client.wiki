@@ -1,6 +1,6 @@
 * [[Home]]
 * [[Getting Started]]
-* Configuration
+* [[Configuration]]
   * Models
   * FHIR Version
   * Formats
