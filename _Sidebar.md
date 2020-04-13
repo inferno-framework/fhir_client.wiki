@@ -1,5 +1,5 @@
 * [[Home]]
-* Getting Started
+* [[Getting Started]]
 * Configuration
   * Models
   * FHIR Version
