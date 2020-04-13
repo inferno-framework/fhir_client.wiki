@@ -11,7 +11,7 @@ If you are developing a ruby project that uses HL7 FHIR, getting started with `f
 Create a new `Gemfile` or modify an existing project `Gemfile` and specify `fhir_client` as a project dependency:
 
 #### Gemfile
-```
+```ruby
 source 'https://rubygems.org'
 gem 'fhir_client'
 ```
