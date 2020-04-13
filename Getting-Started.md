@@ -37,6 +37,12 @@ $ bundle exec ruby script.rb
 
 If you see a version number printed out (e.g. in the above example `4.0.4`), then the library is installed and ready to go.
 
+Next, you might start your project by configuring `fhir_client` or just diving right into some [[CRUD]] operations.
+
+
+***
+
+
 # Contributor
 
 If you are a developer who wants to modify and contribute to the `fhir_client` project, you can clone the repository and begin working.
@@ -67,6 +73,7 @@ $ bundle exec rake fhir:console
 2.5.1 :002 > 
 ```
 
+#### Unit Tests
 Make sure you run the unit tests, and add or modify any unit tests to reflect any changes you make prior to submitting any pull requests:
 
 ```
