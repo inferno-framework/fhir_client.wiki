@@ -1,4 +1,3 @@
-* [[Home]]
 * [[Getting Started]]
 * [[Configuration]]
   * [Models](../wiki/Configuration#model-usage)
