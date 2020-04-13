@@ -6,9 +6,9 @@
   * [Formats](../wiki/Configuration#configuring-fhir-format)
   * [Proxy](../wiki/Configuration#configuring-a-network-proxy)
   * [Security](../wiki/Configuration#configuring-security)
-* Searching
+* [[Searching]]
 * [[CRUD]]
-* Validation
-* Operations
+* [[Validation]]
+* [[Operations]]
   * `$everything`
   * `$validate`
