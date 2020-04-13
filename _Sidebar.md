@@ -7,7 +7,7 @@
   * Proxy
   * Security
 * Searching
-* CRUD
+* [[CRUD]]
 * Validation
 * Operations
   * `$everything`
