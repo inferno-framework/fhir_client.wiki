@@ -36,9 +36,11 @@ results.count # results in an enumeration
 patient.destroy
 ```
 
+
+***
+
 ## Using the Client Directly
 
-### CRUD Examples
 ```ruby
 # read an existing patient with id "example"
 patient = client.read(FHIR::Patient, "example").resource
