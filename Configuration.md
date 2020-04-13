@@ -91,7 +91,7 @@ client.default_xml
 client.default_json
 ```
 
-### Configuring a Network Proxy
+## Configuring a Network Proxy
 
 You can specify additional properties for the `client` including proxy information:
 
@@ -100,7 +100,7 @@ client.additional_headers = { Prefer: 'return=representation' }
 client.proxy = 'https://your-proxy.com/'
 ```
 
-### Configuring Security
+## Configuring Security
 
 ### Basic Security
 
