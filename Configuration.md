@@ -101,8 +101,23 @@ client.proxy = 'https://your-proxy.com/'
 ```
 
 ## Configuring Security
+Security (in this case Authentication) is disabled by default. Authorization options are basic, OAuth2, and none.
 
-### Basic Security
+### No Auth
+Authentication is disabled by default. It can be explicitly disabled by calling `set_no_auth`.
+
+```ruby
+client.set_no_auth
+```
+
+### Basic Auth
+[Basic HTTP Authentication](https://tools.ietf.org/html/rfc7617) is supported by the client.
+
+```ruby
+user_id = 'Aladdin'
+secret = 'open sesame'
+client.set_basic_auth(user_id, secret)
+```
 
 ### OAuth2 Support
 ```ruby
@@ -117,4 +132,18 @@ else
   reply = client.read_feed(FHIR::Patient)
   puts reply.body
 end
+```
+
+### Bearer Token Authorization
+The `fhir_client` allows you to directly set a [Bearer Token](https://tools.ietf.org/html/rfc6750#section-2.1).
+
+```ruby
+# token_response JSON:
+# {
+#  "access_token":"mF_9.B5f-4.1JqM",
+#  "token_type":"Bearer",
+#  "expires_in":3600,
+#  "refresh_token":"tGzv3JOkF0XG5Qx2TlKWIA"
+# }
+client.set_bearer_token(token_response['access_token'])
 ```
