@@ -114,9 +114,9 @@ client.set_no_auth
 [Basic HTTP Authentication](https://tools.ietf.org/html/rfc7617) is supported by the client.
 
 ```ruby
-user_id = 'Aladdin'
-secret = 'open sesame'
-client.set_basic_auth(user_id, secret)
+client_id = 'Aladdin'
+client_secret = 'open sesame'
+client.set_basic_auth(client_id, client_secret)
 ```
 
 ### OAuth2 Support
