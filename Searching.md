@@ -112,6 +112,42 @@ bundle = reply.resource
 patient = bundle.entry.first.resource
 ```
 
+#### Search by Date/Time
+
+FHIR date/dateTime searches are documented at http://hl7.org/fhir/R4/search.html#date.
+
+You may need to use the following notation in your search parameters:
+* `eq` - equal
+* `ne` - not equal
+* `gt` - greater than
+* `lt` - less than
+* `ge` - greater or equal
+* `le` - less or equal
+* `sa` - starts after
+* `eb` - ends before
+* `ap` - approximately
+
+```ruby
+# DATE /Encounter?date=gt2020-04-01
+client.search(FHIR::Encounter, search: { parameters: { 'date': 'gt2020-04-01' } })
+
+# DATE using Time
+t = Time.now
+client.search(FHIR::Encounter, search: { parameters: { 'date': "eq#{t.to_date.to_s}" } })
+
+# DATETIME /Encounter?date=gt2020-04-01T10:00
+client.search(FHIR::Encounter, search: { parameters: { 'date': 'gt2020-04-01T10:00' } })
+
+# DATETIME using Time
+t = Time.now
+client.search(FHIR::Encounter, search: { parameters: { 'date': "gt#{t.iso8601}" } })
+
+# DATE BETWEEN START AND STOP
+start = '2020-04-01'
+stop = '2020-05-01'
+client.search(FHIR::Encounter, search: { parameters: { 'date': ["gt#{start}", "lt#{stop}"] }})
+```
+
 #### Search By Compartment
 ```ruby
 # GET [base]/Patient/123/Condition?code:in=http://hspc.org/ValueSet/acute-concerns
