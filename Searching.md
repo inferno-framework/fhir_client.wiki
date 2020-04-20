@@ -131,3 +131,17 @@ bundle = reply.resource
 patient = bundle.entry.first.resource
 ```
 
+#### Searching with `AND`, `OR`, and Composite Values
+
+Composite value searching is described in http://hl7.org/fhir/R4/search.html#combining
+
+```ruby
+# AND: /Patient?language=FR&language=NL
+client.search(FHIR::Patient, search: { parameters: { language: [ 'FR', 'NL' ] } } )
+
+# OR: /Patient?language=FR,NL
+client.search(FHIR::Patient, search: { parameters: { language: 'FR,NL' } })
+
+# COMPOSITE: /Group?characteristic-value=gender$mixed
+client.search(FHIR::Group, search: { parameters: { 'characteristic-value': 'gender$mixed' } })
+```
