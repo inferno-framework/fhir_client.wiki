@@ -82,6 +82,11 @@ reply = client.next_page(bundle, FHIR::Sections::Feed::BACKWARD)
 
 ## Searching with Parameters
 
+The default `search` method has the following signature:
+```ruby
+def search(klass, options = {}, format = @default_format)
+```
+
 ```ruby
 reply = client.search(FHIR::Patient, search: {parameters: {name: 'P'}})
 bundle = reply.resource
