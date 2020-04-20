@@ -77,10 +77,8 @@ reply = client.next_page(bundle)
 # next_page in a different direction (FOWARD, BACKWARD, FIRST, or LAST)
 reply = client.read_feed(FHIR::Patient) # fetch Bundle of Patients
 bundle = reply.resource
-reply = client.next_page(bundle, FHIR::Sections::Feed::BACKWARD
+reply = client.next_page(bundle, FHIR::Sections::Feed::BACKWARD)
 ```
-
-
 
 ## Searching with Parameters
 
