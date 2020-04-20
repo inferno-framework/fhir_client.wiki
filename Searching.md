@@ -86,6 +86,22 @@ The default `search` method has the following signature:
 ```ruby
 def search(klass, options = {}, format = @default_format)
 ```
+* `klass` - the FHIR resource class to search, e.g. `FHIR::Patient`.
+* `options` - a Hash of search options described below.
+
+```ruby
+options = {
+  :resource => klass,
+  :format => format,
+  :search => {
+    :flag => false, # :flag is optional. Search by POST when true, otherwise GET.
+    :compartment => compartment_klass, # optional searching by compartment
+    :parameters => {
+      # list of key/value pairs go here
+    }
+  }
+}
+```
 
 ```ruby
 reply = client.search(FHIR::Patient, search: {parameters: {name: 'P'}})
