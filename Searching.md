@@ -36,9 +36,9 @@ bundle = reply.resource
 
 # overriding the default format to use XML
 reply = client.read_feed(FHIR::Observation, FHIR::Formats::ResourceFormat::RESOURCE_XML)
-# print the XML
+# print the raw XML of the Bundle
 puts reply.body
-# use the search result bundle
+# use the search result bundle (inflated from the raw XML)
 bundle = reply.resource
 ```
 
