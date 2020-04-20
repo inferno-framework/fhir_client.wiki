@@ -95,7 +95,7 @@ options = {
   :id => 123, # only use if you are searching by compartment
   :search => {
     :flag => false, # :flag is optional. Search by POST when true, otherwise GET.
-    :compartment => compartment_klass, # optional searching by compartment
+    :compartment => 'CompartmentName', # optional searching by compartment
     :parameters => {
       # list of key/value pairs go here
     }
