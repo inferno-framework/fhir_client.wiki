@@ -117,7 +117,7 @@ patient = bundle.entry.first.resource
 # GET [base]/Patient/123/Condition?code:in=http://hspc.org/ValueSet/acute-concerns
 reply = client.search(FHIR::Patient, { id: 123,
                       search: {
-                        compartment: FHIR::Condition,
+                        compartment: 'Condition',
                         parameters: { 'code:in': 'http://hspc.org/ValueSet/acute-concerns' }
                       }})
 bundle = reply.resource
