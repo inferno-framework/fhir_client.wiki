@@ -126,7 +126,7 @@ bundle = reply.resource
 #### Search By URL Encoded POST
 ```ruby
 # POST [base]/Patient/_search?name=Peter
-reply = client.search(FHIR::Patient, search: { :flag: true, parameters: { name: 'Peter' } })
+reply = client.search(FHIR::Patient, search: { flag: true, parameters: { name: 'Peter' } })
 bundle = reply.resource
 patient = bundle.entry.first.resource
 ```
