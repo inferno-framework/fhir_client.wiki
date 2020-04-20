@@ -93,6 +93,7 @@ def search(klass, options = {}, format = @default_format)
 options = {
   :resource => klass,
   :format => format,
+  :id => 123, # only use if you are searching by compartment
   :search => {
     :flag => false, # :flag is optional. Search by POST when true, otherwise GET.
     :compartment => compartment_klass, # optional searching by compartment
@@ -102,9 +103,32 @@ options = {
   }
 }
 ```
+#### Search By Parameter
+The `name` parameter in the following example can be substituted for any combination of parameters as described in http://hl7.org/fhir/R4/search.html including dates, numbers, chaining, and so forth.
 
 ```ruby
-reply = client.search(FHIR::Patient, search: {parameters: {name: 'P'}})
+# GET [base]/Patient?name=Peter
+reply = client.search(FHIR::Patient, search: { parameters: { name: 'Peter' } })
 bundle = reply.resource
 patient = bundle.entry.first.resource
 ```
+
+#### Search By Compartment
+```ruby
+# GET [base]/Patient/123/Condition?code:in=http://hspc.org/ValueSet/acute-concerns
+reply = client.search(FHIR::Patient, { id: 123,
+                      search: {
+                        compartment: FHIR::Condition,
+                        parameters: { 'code:in': 'http://hspc.org/ValueSet/acute-concerns' }
+                      }})
+bundle = reply.resource
+```
+
+#### Search By URL Encoded POST
+```ruby
+# POST [base]/Patient/_search?name=Peter
+reply = client.search(FHIR::Patient, search: { :flag: true, parameters: { name: 'Peter' } })
+bundle = reply.resource
+patient = bundle.entry.first.resource
+```
+
