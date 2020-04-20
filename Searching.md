@@ -129,23 +129,39 @@ You may need to use the following notation in your search parameters:
 
 ```ruby
 # DATE /Encounter?date=gt2020-04-01
-client.search(FHIR::Encounter, search: { parameters: { 'date': 'gt2020-04-01' } })
+client.search(FHIR::Encounter, search: { parameters: { date: 'gt2020-04-01' } })
 
 # DATE using Time
 t = Time.now
-client.search(FHIR::Encounter, search: { parameters: { 'date': "eq#{t.to_date.to_s}" } })
+client.search(FHIR::Encounter, search: { parameters: { date: "eq#{t.to_date.to_s}" } })
 
 # DATETIME /Encounter?date=gt2020-04-01T10:00
-client.search(FHIR::Encounter, search: { parameters: { 'date': 'gt2020-04-01T10:00' } })
+client.search(FHIR::Encounter, search: { parameters: { date: 'gt2020-04-01T10:00' } })
 
 # DATETIME using Time
 t = Time.now
-client.search(FHIR::Encounter, search: { parameters: { 'date': "gt#{t.iso8601}" } })
+client.search(FHIR::Encounter, search: { parameters: { date: "gt#{t.iso8601}" } })
 
 # DATE BETWEEN START AND STOP
 start = '2020-04-01'
 stop = '2020-05-01'
-client.search(FHIR::Encounter, search: { parameters: { 'date': ["gt#{start}", "lt#{stop}"] }})
+client.search(FHIR::Encounter, search: { parameters: { date: ["gt#{start}", "lt#{stop}"] }})
+```
+
+#### Search by Reference
+
+```ruby
+# Get an Encounter
+reply = client.search(FHIR::Encounter)
+bundle = reply.resource
+encounter = bundle.entry.first.resource
+
+# Get all Encounters for this subject
+client.search(FHIR::Encounter, search: { parameters: { subject: encounter.subject.reference } })
+
+# Get all Observations for a specific encounter
+client.search(FHIR::Observation, search: { parameters: { encounter: "Encounter/#{encounter.id}" } })
+
 ```
 
 #### Search By Compartment
