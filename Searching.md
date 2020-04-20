@@ -49,9 +49,8 @@ Assuming read permissions exist on the resource type, a search result will be re
 ```ruby
 reply = client.read_feed(FHIR::Patient) # fetch Bundle of Patients
 bundle = reply.resource
-bundle.each do |entry|
-  patient = entry.resource
-  puts patient.name[0].text
+bundle.each do |resource|
+  puts resource.name[0].text
 end
 puts reply.code # HTTP 200 (or whatever was returned)
 puts reply.body # Raw XML or JSON
