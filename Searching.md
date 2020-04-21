@@ -11,8 +11,8 @@ The FHIR models can now be used to directly interact with a FHIR server.
 ```ruby
 # search patients
 result = FHIR::Patient.search(given: 'John', family: 'Doe')
-# result is a FHIR::Bundle
-bundle.each do |resource|
+# On success, result is a FHIR::Bundle
+result.each do |resource|
   puts resource.name[0].text
 end
 ```
