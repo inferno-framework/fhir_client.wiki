@@ -10,9 +10,9 @@ The FHIR models can now be used to directly interact with a FHIR server.
 
 ```ruby
 # search patients
-result = FHIR::Patient.search(given: 'John', family: 'Doe')
-# On success, result is a FHIR::Bundle
-result.each do |resource|
+bundle = FHIR::Patient.search(given: 'John', family: 'Doe')
+# On success, bundle is a FHIR::Bundle, otherwise an exception is thrown
+bundle.each do |resource|
   puts resource.name[0].text
 end
 ```
