@@ -17,7 +17,7 @@ bundle.each do |resource|
 end
 ```
 
-If the search is successful, you can use the `FHIR::Bundle.each` method to iterate over the results (even if they are paginated). See [Pagination](#pagin) for more information.
+If the search is successful, you can use the `FHIR::Bundle.each` method to iterate over the results (even if they are paginated). See [automatically paginating search results](#automatically-paginating-search-results) or [manually paginating search results](#manually-paginating-search-results) for more information.
 
 # Search Using the Client
 
