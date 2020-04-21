@@ -10,9 +10,15 @@ The FHIR models can now be used to directly interact with a FHIR server.
 
 ```ruby
 # search patients
-results = FHIR::Patient.search(given: 'John', family: 'Doe')
-results.count # results in an enumeration
+result = FHIR::Patient.search(given: 'John', family: 'Doe')
+# result is a FHIR::Bundle
+bundle.each do |resource|
+  puts resource.name[0].text
+end
 ```
+
+If the search is successful, you can use the `FHIR::Bundle.each` method to iterate over the results (even if they are paginated). See [Pagination](#pagin) for more information.
+
 # Search Using the Client
 
 There are several search methods built into the client. The most simple example is the "search" involving no parameters.
