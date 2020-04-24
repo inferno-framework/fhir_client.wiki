@@ -1,4 +1,4 @@
-# Search Using the Models
+## Search Using the Models
 
 Associate the client with the model:
 
@@ -40,7 +40,7 @@ See [searching by date and time](#search-by-datetime) to see the list of modifie
 
 The remainder of the examples below can be used with `FHIR::Model.search` by using the appropriate `parameters` shown in each example.
 
-# Search Using the Client
+## Search Using the Client
 
 There are several search methods built into the client. The most simple example is the "search" involving no parameters.
 
@@ -69,7 +69,7 @@ puts reply.body
 bundle = reply.resource
 ```
 
-## Automatically Paginating Search Results
+### Automatically Paginating Search Results
 
 Assuming read permissions exist on the resource type, a search result will be returned as a `FHIR::Bundle` instance and the resulting entries can be iterated over using the `FHIR::Bundle#each` instance method.
 
@@ -85,7 +85,7 @@ puts reply.body # Raw XML or JSON
 
 Assuming read permissions exist on the resource type, a search result will be returned as a `FHIR::Bundle` instance which may be paginated. The `FHIR::Bundle#each` instance method, illustrated above, not only iterates through the `FHIR::Bundle#entry` array, but it will also fetch the next page of results assuming the Bundle contains a "next" link.
 
-## Manually Paginating Search Results
+### Manually Paginating Search Results
 
 As explained above, using the `FHIR::Bundle#each` instance method will iterate and paginate results, but if you want to paginate manually, you can do so using the `FHIR::Bundle#next_bundle` instance method or the `FHIR::Client#next_page` instance method.
 
@@ -106,7 +106,7 @@ bundle = reply.resource
 another_reply = client.next_page(reply, FHIR::Sections::Feed::BACKWARD)
 ```
 
-## Searching with Parameters
+### Searching within a single Resource Type
 
 The default `search` method has the following signature:
 ```ruby
@@ -139,7 +139,7 @@ bundle = reply.resource
 patient = bundle.entry.first.resource
 ```
 
-#### Search by Date/Time
+##### Search by Date/Time
 
 FHIR date/dateTime searches are documented at http://hl7.org/fhir/R4/search.html#date.
 
@@ -175,7 +175,7 @@ stop = '2020-05-01'
 client.search(FHIR::Encounter, search: { parameters: { date: ["gt#{start}", "lt#{stop}"] }})
 ```
 
-#### Search by Reference
+##### Search by Reference
 
 ```ruby
 # Get an Encounter
@@ -191,26 +191,7 @@ client.search(FHIR::Observation, search: { parameters: { encounter: "Encounter/#
 
 ```
 
-#### Search By Compartment
-```ruby
-# GET [base]/Patient/123/Condition?code:in=http://hspc.org/ValueSet/acute-concerns
-reply = client.search(FHIR::Patient, { id: 123,
-                      search: {
-                        compartment: 'Condition',
-                        parameters: { 'code:in': 'http://hspc.org/ValueSet/acute-concerns' }
-                      }})
-bundle = reply.resource
-```
-
-#### Search By URL Encoded POST
-```ruby
-# POST [base]/Patient/_search?name=Peter
-reply = client.search(FHIR::Patient, search: { flag: true, parameters: { name: 'Peter' } })
-bundle = reply.resource
-patient = bundle.entry.first.resource
-```
-
-#### Searching with `AND`, `OR`, and Composite Values
+##### Searching with `AND`, `OR`, and Composite Values
 
 Composite value searching is described in http://hl7.org/fhir/R4/search.html#combining
 
@@ -225,7 +206,26 @@ client.search(FHIR::Patient, search: { parameters: { language: 'FR,NL' } })
 client.search(FHIR::Group, search: { parameters: { 'characteristic-value': 'gender$mixed' } })
 ```
 
-### Searching Across Resources
+#### Search within Compartment
+```ruby
+# GET [base]/Patient/123/Condition?code:in=http://hspc.org/ValueSet/acute-concerns
+reply = client.search(FHIR::Patient, { id: 123,
+                      search: {
+                        compartment: 'Condition',
+                        parameters: { 'code:in': 'http://hspc.org/ValueSet/acute-concerns' }
+                      }})
+bundle = reply.resource
+```
+
+#### Search using URL Encoded POST
+```ruby
+# POST [base]/Patient/_search?name=Peter
+reply = client.search(FHIR::Patient, search: { flag: true, parameters: { name: 'Peter' } })
+bundle = reply.resource
+patient = bundle.entry.first.resource
+```
+
+## Searching Across Resource Types
 
 FHIR allows you to search on a server across multiple, or all, resource types. See http://hl7.org/fhir/R4/search.html#_type.
 
