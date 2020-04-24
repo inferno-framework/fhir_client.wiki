@@ -8,6 +8,15 @@ FHIR::Model.client = client
 
 The FHIR models can now be used to directly interact with a FHIR server.
 
+For example, you can use `FHIR::Patient` or `FHIR::Encounter` or any `FHIR` resource class to directly search using the `search` method:
+
+```ruby
+# replace FHIR::Model with an actual resource class such as FHIR::Patient or FHIR::MedicationRequest
+FHIR::Model.search(parameters)
+```
+
+The `FHIR::Model.search` method takes in a hash of search `parameters` (strings as keys, and strings or numbers as values), and on a successful query returns a `FHIR::Bundle`. On error, the search method throws Exceptions that must be handled.
+
 ```ruby
 # search patients
 bundle = FHIR::Patient.search(given: 'John', family: 'Doe')
@@ -19,6 +28,8 @@ end
 
 If the search is successful, you can use the `FHIR::Bundle.each` method to iterate over the results (even if they are paginated). See [automatically paginating search results](#automatically-paginating-search-results) or [manually paginating search results](#manually-paginating-search-results) for more information.
 
+You can also search using dates, date times, references, and any other legal search `parameters`. For example, to search with dates:
+
 ```ruby
 # search encounters by date, greater (or after) April 1st 2020
 # GET [base]/Encounter?date=gt2020-04-01
@@ -26,6 +37,8 @@ bundle = FHIR::Encounter.search(date: 'gt2020-04-01')
 ```
 
 See [searching by date and time](#search-by-datetime) to see the list of modifiers (e.g. `gt` is greater than) and other examples.
+
+The remainder of the examples below can be used with `FHIR::Model.search` by using the appropriate `parameters` shown in each example.
 
 # Search Using the Client
 
