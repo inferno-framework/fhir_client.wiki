@@ -224,3 +224,20 @@ client.search(FHIR::Patient, search: { parameters: { language: 'FR,NL' } })
 # COMPOSITE: /Group?characteristic-value=gender$mixed
 client.search(FHIR::Group, search: { parameters: { 'characteristic-value': 'gender$mixed' } })
 ```
+
+### Searching Across Resources
+
+FHIR allows you to search on a server across multiple, or all, resource types. See http://hl7.org/fhir/R4/search.html#_type.
+
+In order to execute one of these searches, you need to use the `client.search_all` method.
+
+```ruby
+def search_all(options = {}, format = @default_format)
+```
+
+Example:
+```ruby
+# From the spec:
+# GET [base]/?_type=Observation,Condition&other params...
+results = client.search_all(search: { parameters: { '_type': 'Observation,Condition' } }
+```
