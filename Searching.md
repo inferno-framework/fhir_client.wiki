@@ -15,7 +15,7 @@ For example, you can use `FHIR::Patient` or `FHIR::Encounter` or any `FHIR` reso
 FHIR::Model.search(parameters)
 ```
 
-The `FHIR::Model.search` method takes in a hash of search `parameters` (strings as keys, and strings or numbers as values), and on a successful query returns a `FHIR::Bundle`. On error, the search method throws Exceptions that must be handled.
+The `FHIR::Model.search` method takes in a hash of search `parameters` (strings as keys, and strings or numbers as values), and on a successful query returns a `FHIR::Bundle` instance. On error, the search method raises Exceptions that must be handled.
 
 ```ruby
 # search patients
@@ -26,7 +26,7 @@ bundle.each do |resource|
 end
 ```
 
-If the search is successful, you can use the `FHIR::Bundle.each` method to iterate over the results (even if they are paginated). See [automatically paginating search results](#automatically-paginating-search-results) or [manually paginating search results](#manually-paginating-search-results) for more information.
+If the search is successful, you can use the `FHIR::Bundle#each` instance method to iterate over the results (even if they are paginated). See [automatically paginating search results](#automatically-paginating-search-results) or [manually paginating search results](#manually-paginating-search-results) for more information.
 
 You can also search using dates, date times, references, and any other legal search `parameters`. For example, to search with dates:
 
@@ -71,7 +71,7 @@ bundle = reply.resource
 
 ## Automatically Paginating Search Results
 
-Assuming read permissions exist on the resource type, a search result will be returned as a `FHIR::Bundle` and the resulting entries can be iterated over using the `FHIR::Bundle` method `each`.
+Assuming read permissions exist on the resource type, a search result will be returned as a `FHIR::Bundle` instance and the resulting entries can be iterated over using the `FHIR::Bundle#each` instance method.
 
 ```ruby
 reply = client.read_feed(FHIR::Patient) # fetch Bundle of Patients
@@ -83,11 +83,11 @@ puts reply.code # HTTP 200 (or whatever was returned)
 puts reply.body # Raw XML or JSON
 ```
 
-Assuming read permissions exist on the resource type, a search result will be returned as a `FHIR::Bundle` which can be paginated. The `FHIR::Bundle` instance method `each` illustrated above, not only iterates through the Bundle `entry` array, but it will also fetch the next page of results assuming the Bundle contains a "next" link.
+Assuming read permissions exist on the resource type, a search result will be returned as a `FHIR::Bundle` instance which may be paginated. The `FHIR::Bundle#each` instance method, illustrated above, not only iterates through the `FHIR::Bundle#entry` array, but it will also fetch the next page of results assuming the Bundle contains a "next" link.
 
 ## Manually Paginating Search Results
 
-As explained above, using the `FHIR::Bundle.each` instance method will iterate and paginate results, but if you want to paginate manually, you can do so using the `FHIR::Bundle.next_bundle` method or the `FHIR::Client.next_page` method.
+As explained above, using the `FHIR::Bundle#each` instance method will iterate and paginate results, but if you want to paginate manually, you can do so using the `FHIR::Bundle#next_bundle` instance method or the `FHIR::Client#next_page` instance method.
 
 ```ruby
 # next_bundle example
