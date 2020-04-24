@@ -20,10 +20,12 @@ end
 If the search is successful, you can use the `FHIR::Bundle.each` method to iterate over the results (even if they are paginated). See [automatically paginating search results](#automatically-paginating-search-results) or [manually paginating search results](#manually-paginating-search-results) for more information.
 
 ```ruby
-# search encounters by date
+# search encounters by date, greater (or after) April 1st 2020
 # GET [base]/Encounter?date=gt2020-04-01
 bundle = FHIR::Encounter.search(date: 'gt2020-04-01')
 ```
+
+See [searching by date and time](#search-by-datetime) to see the list of modifiers (e.g. `gt` is greater than) and other examples.
 
 # Search Using the Client
 
